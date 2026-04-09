@@ -1,0 +1,390 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+
+    /* Light mode */
+    html[data-theme='light'] {
+        --hero-text-color: #333333;
+        --hero-bg-color: rgba(255, 255, 255, 0.7); /* sfondo chiaro */
+    }
+
+    /*page container*/
+    .page-container {
+        @apply min-h-screen flex flex-col;
+    }
+
+    /*Header*/
+    .header {
+        @apply bg-gray-800 text-white py-1 text-4xl flex flex-row items-center justify-between sticky top-0 z-50;
+    }
+    .header-inner {
+        @apply w-full flex flex-row items-center justify-between;
+    }
+    .header-title {
+        @apply text-white font-bold p-8;
+    }
+    .header-nav {
+        @apply flex flex-row gap-4 ml-auto;
+    }
+    .header-nav-item {
+        @apply text-white hover:text-gray-300 p-6 text-2xl;
+    }
+
+    /*header menu mobile*/
+    .header-nav-mobile {
+        @apply absolute top-0 z-50 flex flex-col gap-4 ml-auto right-0 bg-gray-800 mt-auto w-2/3 p-10;
+    }
+
+    /*Footer*/
+    .footer {
+        @apply grid grid-cols-2 bg-gray-800 text-white py-4 mt-auto p-10 py-10 text-center text-xl;
+    }
+
+    /*prodotto*/
+    .product-card-section {
+        @apply m-2 grid md:grid-cols-4 gap-2 bg-gray-400 rounded-lg shadow-md p-4 grid grid-cols-2;
+    }
+
+    .product-card {
+        @apply p-2 bg-white rounded-lg shadow-md flex flex-col ;
+    }
+
+    .product-image {
+        @apply w-full h-auto rounded-lg sm:w-full lg:w-full justify-start;
+    }
+
+    .product-info {
+        @apply p-1 flex flex-col justify-between;
+    }
+
+    .product-title {
+        @apply text-2xl font-bold mb-2 justify-start;
+    }
+
+    .product-price {
+        @apply text-xl justify-start;
+    }
+
+    .view-product-btn {
+        @apply bg-blue-500 text-white py-2 px-4 rounded-lg mt-auto;
+    }
+
+    .view-product-btn:hover {
+        @apply bg-blue-600;
+    }
+
+    .view-product-btn:active {
+        @apply bg-blue-700;
+    }
+
+    /*singolo prodotto*/
+    .product-detail {
+        @apply max-w-4xl mx-auto p-6;
+    }
+
+    .product-content {
+        @apply flex flex-col md:flex-row gap-8;
+    }
+
+    .product-image {
+        @apply flex-shrink;
+    }
+
+    .product-image-img {
+        @apply w-full h-96 object-cover rounded-lg shadow-lg;
+    }
+
+    .product-info {
+        @apply flex flex-col justify-between space-y-4;
+    }
+
+    .product-title {
+        @apply text-3xl font-bold text-gray-900;
+    }
+
+    .product-description {
+        @apply text-lg text-gray-700;
+    }
+
+    .product-price {
+        @apply text-xl font-semibold text-blue-600;
+    }
+
+    .loading-message {
+        @apply text-center text-lg text-gray-600;
+    }
+
+    .theme-label-text {
+        @apply text-sm font-medium text-white;
+    }
+
+    .theme-dropbox-menu {
+        @apply bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 p-2.5;
+    }
+
+    /* Hero section */
+    .hero {
+        @apply bg-[url('https://placeholder.com/1920x800')] bg-cover bg-center pt-20 pb-20;
+    }
+
+    /* General hero title and description styles */
+    .hero-title {
+        @apply text-5xl font-bold text-[var(--hero-text-color)];
+    }
+
+    .hero-description {
+        @apply text-xl text-[var(--hero-text-color)];
+    }
+
+    /* Hero button */
+    .hero-button {
+        @apply inline-block bg-blue-500 text-white py-3 px-6 text-xl font-semibold rounded-full transition-colors duration-300 no-underline;
+    }
+
+    .hero-button:hover {
+        @apply bg-blue-600;
+    }
+
+    .hero-button:active {
+        @apply bg-blue-700;
+    }
+
+    /*sezioni prodotti*/
+    .section-wrapper{
+        @apply p-6;
+    }
+
+    .section-title {
+        @apply text-3xl font-bold text-gray-900 mb-4;
+    }
+
+    /*pagination*/
+    .pagination-container {
+        @apply flex items-center justify-center gap-4;
+    }
+
+    .pagination-btn {
+        @apply px-4 py-2 text-white bg-gray-800 rounded-lg hover:bg-gray-700 disabled:bg-gray-300;
+    }
+
+    .pagination-page-number {
+        @apply text-xl font-semibold;
+    }
+
+    .pagination-page-number-control{
+        @apply  cursor-pointer hover:text-blue-700;
+    }
+
+    .current-page-number {
+        @apply text-blue-500 border border-blue-500 rounded px-3 py-1;
+    }
+
+    .pagination-input{
+        @apply border border-gray-300 p-2 rounded-md font-semibold;
+    }
+
+    /*fornitori*/
+    .fornitori-container {
+        @apply max-w-4xl mx-auto p-4;
+    }
+
+    .fornitori-main-title{
+        @apply text-3xl font-bold text-gray-900 mb-4;
+    }
+
+    .fornitori-title {
+        @apply text-3xl font-bold text-gray-800 mb-4;
+    }
+
+    .fornitori-container .error {
+        @apply text-lg text-red-500 font-semibold;
+    }
+
+    .fornitori-container ul {
+        @apply grid grid-cols-2 gap-4 list-none p-0;
+    }
+
+    .fornitori-card-container {
+        @apply grid grid-cols-2 md:grid-cols-1 gap-4 bg-white;
+    }
+
+    .fornitori-container .fornitori-item {
+        @apply bg-white p-4 rounded-lg shadow-md mb-4 hover:shadow-lg transition-shadow;
+    }
+
+    .fornitori-container .fornitori-nome {
+        @apply text-2xl font-semibold text-gray-900;
+    }
+
+    .fornitori-container .fornitori-item p {
+        @apply text-gray-800 mt-2;
+    }
+
+    /*singoli fornitori*/
+    .fornitore-detail {
+        @apply flex flex-col max-w-fit mx-auto p-6 gap-10;
+    }
+
+    .fornitore-content {
+        @apply flex flex-col md:flex-row gap-8;
+    }
+
+    .fornitore-info {
+        @apply flex flex-col justify-between space-y-4;
+    }
+
+    .fornitore-title {
+        @apply text-3xl font-bold text-gray-900;
+    }
+
+    .fornitore-indirizzo {
+        @apply text-lg text-gray-700;
+    }
+
+    .fornitore-telefono {
+        @apply text-lg text-gray-700;
+    }
+
+    /*default link*/
+    .default-link{
+        @apply mt-auto;
+    }
+
+    .default-link:hover{
+        @apply text-blue-600;
+    }
+
+    /*Login*/
+    .login-container {
+        @apply max-w-md mx-auto p-6 my-4 bg-gray-100 rounded-lg shadow-lg;
+    }
+
+    .login-title {
+        @apply text-3xl font-semibold text-center mb-6;
+    }
+
+    .login-form {
+        @apply space-y-6;
+    }
+
+    .login-input {
+        @apply w-full p-3 border border-gray-300 rounded-md text-lg focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-700;
+    }
+
+    .default-btn {
+        @apply w-full p-4 bg-blue-500 text-white font-semibold rounded-md hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-500 transition duration-300;
+    }
+
+    .login-link {
+        @apply text-center mt-4 text-lg;
+    }
+
+    .default-link {
+        @apply text-blue-500 hover:underline;
+    }
+
+    .error-message {
+        @apply text-red-500 text-center mt-4 text-sm;
+    }
+
+    /*Pagina profilo*/
+    .profile-container {
+        @apply bg-gray-50 rounded-lg;
+    }
+
+    .profile-title {
+        @apply text-2xl font-bold mb-4;
+    }
+
+    .profile-info {
+        @apply flex flex-col items-center gap-4;
+    }
+
+    .profile-avatar {
+        @apply w-24 h-24 rounded-full overflow-hidden border-2 border-gray-300;
+    }
+
+    .profile-avatar-img {
+        @apply w-full h-full object-cover transition-transform duration-200;
+    }
+
+    .profile-avatar-img:hover {
+        @apply scale-105;
+    }
+
+    .profile-username {
+        @apply text-lg font-semibold;
+    }
+
+    .profile-email {
+        @apply text-gray-600;
+    }
+
+    .profile-loading {
+        @apply text-gray-500;
+    }
+
+    .profile-error {
+        @apply text-red-500 mt-4;
+    }
+
+    /*checkout*/
+    .checkout-wrapper {
+        @apply flex flex-col items-center justify-center bg-gray-50 p-10 gap-6;
+    }
+
+    .checkout-form {
+        @apply flex flex-col max-w-md mx-auto p-10 bg-gray-100 rounded-lg shadow-lg mb-auto gap-2;
+    }
+
+    .checkout-label {
+        @apply flex flex-col gap-2 py-2;
+    }
+
+    .checkout-input {
+        @apply px-4 py-2 mt-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500;
+    }
+
+    .checkout-input::placeholder {
+        @apply text-gray-500;
+    }
+
+    .checkout-form .checkout-label label {
+        @apply font-semibold text-gray-700;
+    }
+
+    .section-title {
+        @apply text-4xl font-bold text-gray-800;
+    }
+
+    .checkout-wrapper p {
+        @apply text-gray-600;
+    }
+
+    .checkout-btn{
+        @apply w-1/6;
+    }
+
+    /*thak you*/
+    .thank-you-container {
+        @apply flex flex-col items-center justify-center bg-gray-50 p-8;
+    }
+
+    .thank-you-title {
+        @apply text-3xl font-bold text-center text-gray-800 mb-3;
+    }
+
+    .thank-you-subtitle {
+        @apply text-lg text-center text-gray-600 mb-4;
+    }
+
+    .continue-shopping {
+        @apply text-center flex flex-col items-center;
+    }
+
+    .continue-shopping-btn {
+        @apply mt-3 px-5 py-2 bg-blue-600 text-white font-semibold rounded-lg hover:bg-blue-700 transition duration-300;
+    }
+}

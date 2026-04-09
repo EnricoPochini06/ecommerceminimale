@@ -1,0 +1,158 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*tema scuro*/
+@layer base{
+    
+    /* Dark mode */
+    html[data-theme='dark'] {
+        --hero-text-color: #ffffff;
+        --hero-bg-color: rgba(0, 0, 0, 0.7); /* sfondo scuro */
+    }
+
+    /*page container*/
+    .dark .page-container {
+        @apply bg-gray-900 text-white;
+    }
+
+    /*header*/
+    .dark .header {
+        @apply bg-gray-900 text-white;
+    }
+
+    .dark .header-nav-item {
+        @apply text-white hover:text-gray-400;
+    }
+
+    /*footer*/
+    .dark .footer {
+        @apply bg-gray-900 text-white;
+    }
+
+    /*prodotto*/
+    .dark .product-card-section {
+        @apply bg-gray-800;
+    }
+
+    .dark .product-card {
+        @apply bg-gray-700;
+    }
+
+    .dark .product-title {
+        @apply text-white;
+    }
+
+    .dark .product-price {
+        @apply text-blue-300;
+    }
+
+    .dark .view-product-btn {
+        @apply bg-blue-600 text-white;
+    }
+
+    .dark .view-product-btn:hover {
+        @apply bg-blue-700;
+    }
+
+    .dark .view-product-btn:active {
+        @apply bg-blue-800;
+    }
+
+    /*singolo prodotto*/
+    .dark .product-detail {
+        @apply bg-gray-800;
+    }
+
+    .dark .product-title {
+        @apply text-white;
+    }
+
+    .dark .product-description {
+        @apply text-gray-300;
+    }
+
+    .dark .product-price {
+        @apply text-blue-400;
+    }
+
+    .dark .loading-message {
+        @apply text-gray-300;
+    }
+
+    .dark .theme-label-text {
+        @apply text-sm font-medium text-white;
+    }
+
+    /*sezioni prodotti*/
+    .dark .section-title {
+        @apply text-white;
+    }
+
+    /*pagination*/
+    .dark .pagination-btn {
+        @apply bg-gray-600 hover:bg-gray-500 disabled:bg-gray-400;
+    }
+
+    .dark .pagination-page-number {
+        @apply text-white;
+    }
+
+    .dark .pagination-page-number-control{
+        @apply  cursor-pointer hover:text-blue-700;
+    }
+
+    /*fornitori*/
+    .dark .fornitori-main-title{
+        @apply text-white;
+    }
+
+    .dark .fornitori-container .fornitori-item {
+        @apply bg-gray-300;
+    }
+
+    /*singoli fornitori*/
+    .dark .fornitore-title {
+        @apply text-white;
+    }
+
+    .dark .fornitore-indirizzo{
+        @apply text-white;
+    }
+
+    .dark .fornitore-telefono{
+        @apply text-white;
+    }
+
+    /*Login*/
+    .dark .login-container {
+        @apply bg-gray-600;
+    }
+
+    /*checkout*/
+    .dark .checkout-wrapper {
+        @apply bg-slate-900;
+    }
+
+    .dark .section-title {
+        @apply text-white bg-gray-400 border-2  rounded p-6; 
+    }
+
+    .dark .checkout-wrapper p {
+        @apply text-gray-600 mb-4;
+    }
+
+    /*thak you*/
+    .dark .thank-you-container {
+        @apply bg-slate-900;
+    }
+
+    .dark .thank-you-title {
+        @apply text-white;
+    }
+
+    .dark .thank-you-subtitle {
+        @apply text-white;
+    }
+
+}

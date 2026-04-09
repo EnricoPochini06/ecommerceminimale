@@ -1,0 +1,4 @@
+<template>
+    <FeaturedProducts />
+    <ProductHome />
+</template>

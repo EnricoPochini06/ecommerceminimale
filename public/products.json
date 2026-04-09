@@ -1,0 +1,322 @@
+[
+  {
+    "id": 1,
+    "title": "Product 1",
+    "description": "This is a description for product 1.",
+    "price": 29.99,
+    "image": "https://placehold.co/600x400",
+    "featured": true
+  },
+  {
+    "id": 2,
+    "title": "Product 2",
+    "description": "This is a description for product 2.",
+    "price": 49.99,
+    "image": "https://placehold.co/600x400",
+    "featured": false
+  },
+  {
+    "id": 3,
+    "title": "Product 3",
+    "description": "This is a description for product 3.",
+    "price": 19.99,
+    "image": "https://placehold.co/600x400",
+    "featured": true
+  },
+  {
+    "id": 4,
+    "title": "Product 4",
+    "description": "This is a description for product 4.",
+    "price": 39.99,
+    "image": "https://placehold.co/600x400",
+    "featured": false
+  },
+  {
+    "id": 5,
+    "title": "Product 5",
+    "description": "This is a description for product 5.",
+    "price": 59.99,
+    "image": "https://placehold.co/600x400",
+    "featured": true
+  },
+  {
+    "id": 6,
+    "title": "Product 6",
+    "description": "This is a description for product 6.",
+    "price": 29.99,
+    "image": "https://placehold.co/600x400",
+    "featured": false
+  },
+  {
+    "id": 7,
+    "title": "Product 7",
+    "description": "This is a description for product 7.",
+    "price": 99.99,
+    "image": "https://placehold.co/600x400",
+    "featured": true
+  },
+  {
+    "id": 8,
+    "title": "Product 8",
+    "description": "This is a description for product 8.",
+    "price": 79.99,
+    "image": "https://placehold.co/600x400",
+    "featured": false
+  },
+  {
+    "id": 9,
+    "title": "Product 9",
+    "description": "This is a description for product 9.",
+    "price": 89.99,
+    "image": "https://placehold.co/600x400",
+    "featured": true
+  },
+  {
+    "id": 10,
+    "title": "Product 10",
+    "description": "This is a description for product 10.",
+    "price": 109.99,
+    "image": "https://placehold.co/600x400",
+    "featured": false
+  },
+  {
+    "id": 11,
+    "title": "Product 11",
+    "description": "This is a description for product 11.",
+    "price": 39.99,
+    "image": "https://placehold.co/600x400",
+    "featured": true
+  },
+  {
+    "id": 12,
+    "title": "Product 12",
+    "description": "This is a description for product 12.",
+    "price": 59.99,
+    "image": "https://placehold.co/600x400",
+    "featured": false
+  },
+  {
+    "id": 13,
+    "title": "Product 13",
+    "description": "This is a description for product 13.",
+    "price": 69.99,
+    "image": "https://placehold.co/600x400",
+    "featured": true
+  },
+  {
+    "id": 14,
+    "title": "Product 14",
+    "description": "This is a description for product 14.",
+    "price": 79.99,
+    "image": "https://placehold.co/600x400",
+    "featured": false
+  },
+  {
+    "id": 15,
+    "title": "Product 15",
+    "description": "This is a description for product 15.",
+    "price": 19.99,
+    "image": "https://placehold.co/600x400",
+    "featured": true
+  },
+  {
+    "id": 16,
+    "title": "Product 16",
+    "description": "This is a description for product 16.",
+    "price": 49.99,
+    "image": "https://placehold.co/600x400",
+    "featured": false
+  },
+  {
+    "id": 17,
+    "title": "Product 17",
+    "description": "This is a description for product 17.",
+    "price": 89.99,
+    "image": "https://placehold.co/600x400",
+    "featured": true
+  },
+  {
+    "id": 18,
+    "title": "Product 18",
+    "description": "This is a description for product 18.",
+    "price": 99.99,
+    "image": "https://placehold.co/600x400",
+    "featured": false
+  },
+  {
+    "id": 19,
+    "title": "Product 19",
+    "description": "This is a description for product 19.",
+    "price": 79.99,
+    "image": "https://placehold.co/600x400",
+    "featured": true
+  },
+  {
+    "id": 20,
+    "title": "Product 20",
+    "description": "This is a description for product 20.",
+    "price": 59.99,
+    "image": "https://placehold.co/600x400",
+    "featured": false
+  },
+  {
+    "id": 21,
+    "title": "Product 21",
+    "description": "This is a description for product 21.",
+    "price": 69.99,
+    "image": "https://placehold.co/600x400",
+    "featured": true
+  },
+  {
+    "id": 22,
+    "title": "Product 22",
+    "description": "This is a description for product 22.",
+    "price": 89.99,
+    "image": "https://placehold.co/600x400",
+    "featured": false
+  },
+  {
+    "id": 23,
+    "title": "Product 23",
+    "description": "This is a description for product 23.",
+    "price": 79.99,
+    "image": "https://placehold.co/600x400",
+    "featured": true
+  },
+  {
+    "id": 24,
+    "title": "Product 24",
+    "description": "This is a description for product 24.",
+    "price": 59.99,
+    "image": "https://placehold.co/600x400",
+    "featured": false
+  },
+  {
+    "id": 25,
+    "title": "Product 25",
+    "description": "This is a description for product 25.",
+    "price": 29.99,
+    "image": "https://placehold.co/600x400",
+    "featured": true
+  },
+  {
+    "id": 26,
+    "title": "Product 26",
+    "description": "This is a description for product 26.",
+    "price": 49.99,
+    "image": "https://placehold.co/600x400",
+    "featured": false
+  },
+  {
+    "id": 27,
+    "title": "Product 27",
+    "description": "This is a description for product 27.",
+    "price": 39.99,
+    "image": "https://placehold.co/600x400",
+    "featured": true
+  },
+  {
+    "id": 28,
+    "title": "Product 28",
+    "description": "This is a description for product 28.",
+    "price": 79.99,
+    "image": "https://placehold.co/600x400",
+    "featured": false
+  },
+  {
+    "id": 29,
+    "title": "Product 29",
+    "description": "This is a description for product 29.",
+    "price": 109.99,
+    "image": "https://placehold.co/600x400",
+    "featured": true
+  },
+  {
+    "id": 30,
+    "title": "Product 30",
+    "description": "This is a description for product 30.",
+    "price": 59.99,
+    "image": "https://placehold.co/600x400",
+    "featured": false
+  },
+  {
+    "id": 31,
+    "title": "Product 31",
+    "description": "This is a description for product 31.",
+    "price": 49.99,
+    "image": "https://placehold.co/600x400",
+    "featured": true
+  },
+  {
+    "id": 32,
+    "title": "Product 32",
+    "description": "This is a description for product 32.",
+    "price": 69.99,
+    "image": "https://placehold.co/600x400",
+    "featured": false
+  },
+  {
+    "id": 33,
+    "title": "Product 33",
+    "description": "This is a description for product 33.",
+    "price": 39.99,
+    "image": "https://placehold.co/600x400",
+    "featured": true
+  },
+  {
+    "id": 34,
+    "title": "Product 34",
+    "description": "This is a description for product 34.",
+    "price": 49.99,
+    "image": "https://placehold.co/600x400",
+    "featured": false
+  },
+  {
+    "id": 35,
+    "title": "Product 35",
+    "description": "This is a description for product 35.",
+    "price": 99.99,
+    "image": "https://placehold.co/600x400",
+    "featured": true
+  },
+  {
+    "id": 36,
+    "title": "Product 36",
+    "description": "This is a description for product 36.",
+    "price": 69.99,
+    "image": "https://placehold.co/600x400",
+    "featured": false
+  },
+  {
+    "id": 37,
+    "title": "Product 37",
+    "description": "This is a description for product 37.",
+    "price": 79.99,
+    "image": "https://placehold.co/600x400",
+    "featured": true
+  },
+  {
+    "id": 38,
+    "title": "Product 38",
+    "description": "This is a description for product 38.",
+    "price": 89.99,
+    "image": "https://placehold.co/600x400",
+    "featured": false
+  },
+  {
+    "id": 39,
+    "title": "Product 39",
+    "description": "This is a description for product 39.",
+    "price": 29.99,
+    "image": "https://placehold.co/600x400",
+    "featured": true
+  },
+  {
+    "id": 40,
+    "title": "Product 40",
+    "description": "This is a description for product 40.",
+    "price": 49.99,
+    "image": "https://placehold.co/600x400",
+    "featured": false
+  }
+]
