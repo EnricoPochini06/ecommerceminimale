@@ -13,7 +13,7 @@
 
     /*page container*/
     .dark .page-container {
-        @apply bg-gray-900 text-white;
+        @apply bg-gray-800 text-white;
     }
 
     /*header*/
@@ -72,6 +72,10 @@
         @apply text-gray-300;
     }
 
+    .dark .product-zoom-panel {
+        @apply border-gray-700 bg-gray-800;
+    }
+
     .dark .product-price {
         @apply text-blue-400;
     }
@@ -84,9 +88,29 @@
         @apply text-sm font-medium text-white;
     }
 
+    .dark .theme-toggle-btn {
+        @apply border-gray-700 bg-gray-800 text-white hover:bg-gray-700;
+    }
+
+    .dark .search-toggle-btn {
+        @apply border-gray-700 bg-gray-800 text-white hover:bg-gray-700;
+    }
+
+    .dark .search-box {
+        @apply border-gray-700 bg-gray-800;
+    }
+
+    .dark .search-input {
+        @apply border-gray-600 bg-gray-900 text-white focus:ring-blue-500;
+    }
+
     /*sezioni prodotti*/
     .dark .section-title {
         @apply text-white;
+    }
+
+    .dark .breadcrumbs-link {
+        @apply text-gray-300;
     }
 
     /*pagination*/
@@ -134,17 +158,13 @@
         @apply bg-slate-900;
     }
 
-    .dark .section-title {
-        @apply text-white bg-gray-400 border-2  rounded p-6; 
-    }
-
     .dark .checkout-wrapper p {
         @apply text-gray-600 mb-4;
     }
 
-    /*thak you*/
+    /*thank you*/
     .dark .thank-you-container {
-        @apply bg-slate-900;
+        @apply bg-slate-800;
     }
 
     .dark .thank-you-title {
@@ -155,4 +175,29 @@
         @apply text-white;
     }
 
+    /* sidebar carrello */
+    .dark .cart-sidebar {
+        @apply bg-gray-800;
+    }
+
+    .dark .cart-sidebar-title {
+        @apply text-white;
+    }
+
+    .dark .cart-sidebar-text {
+        @apply text-gray-300;
+    }
+
+    /*pagina del profilo*/
+    .dark .profile-container {
+        @apply bg-gray-300;
+    }
+
+    .dark .profile-title {
+        @apply text-black;
+    }
+
+    .dark .profile-info {
+        @apply text-black;
+    }
 }

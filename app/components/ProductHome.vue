@@ -2,7 +2,7 @@
   <div class="section-wrapper">
     <h4 class="section-title">Ultimi Prodotti</h4>
     <div v-if="isLoading">Loading...</div>
-    <div v-else class="product-card-section mx-10 ">
+    <div v-else class="product-card-section">
       <ProductCard 
         v-for="product in paginatedProducts" 
         :key="product.id" 

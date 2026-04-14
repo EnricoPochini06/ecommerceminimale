@@ -1,6 +1,6 @@
 <template>
   <RouterLink :to="`/product/${productId}`" class="view-product-btn">
-    View Product
+    Visualizza prodotto
   </RouterLink>
 </template>
 

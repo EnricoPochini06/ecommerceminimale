@@ -4,7 +4,7 @@
     <p class="thank-you-subtitle">Grazie per aver comprato con noi.</p>
     <p class="continue-shopping">
       <span>Continua ad acquistare</span>
-      <NuxtLink to="/products"><button class="continue-shopping-btn">Vai ai Prodotti</button></NuxtLink>
+      <NuxtLink to="/search"><button class="continue-shopping-btn">Vai ai Prodotti</button></NuxtLink>
     </p>
   </div>
 </template>

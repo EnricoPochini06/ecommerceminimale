@@ -1,13 +1,16 @@
 <template>
   <div class="product-card">
-    <img :src="p.img" alt="Product Image" class="product-image"/>
+    <NuxtLink :to="`/product/${p.id}`"><img :src="p.img" alt="Product Image" class="product-image"/></NuxtLink>
     <div class="product-info">
       <NuxtLink :to="`/product/${p.id}`" class="product-title default-link">{{ p.nome }}</NuxtLink>
+      <Divisorio />
       <p class="product-description">{{ p.descrizione }}</p>
       <p class="product-price">€{{ p.prezzo }}</p>
       <p v-if="p.quantity !== undefined" class="product-quantity">Quantità: {{ p.quantity }}</p>
+      <div class="mt-auto pt-3">
+        <view-product-btn :product-id="p.id" />
+      </div>
     </div>
-    <view-product-btn :product-id="p.id" />
   </div>
 </template>
 

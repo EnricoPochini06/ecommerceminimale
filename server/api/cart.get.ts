@@ -1,33 +1,34 @@
-import { createError } from 'h3';
-import jwt from 'jsonwebtoken';
+import { createError, defineEventHandler } from 'h3';
+import type { RowDataPacket } from 'mysql2';
 import pool from '~/server/utils/db';
+import { requireAuth } from './utils/auth';
+
+interface CartItemRow extends RowDataPacket {
+  id: number;
+  nome: string;
+  descrizione: string;
+  prezzo: number;
+  img: string;
+  quantity: number;
+}
 
 export default defineEventHandler(async (event) => {
-  const authHeader = event.req.headers['authorization'];
-  if (!authHeader) {
-    throw createError({ statusCode: 401, statusMessage: 'Token non fornito' });
-  }
+  const { id: userId } = requireAuth(event);
 
-  const token = authHeader.split(' ')[1];
-  const secretKey = process.env.JWT_SECRET_KEY;
-  if (!secretKey) {
-    throw createError({ statusCode: 500, statusMessage: 'JWT secret non definita' });
-  }
-
-  let decoded;
   try {
-    decoded = jwt.verify(token, secretKey) as { id: number };
-  } catch (err) {
-    throw createError({ statusCode: 401, statusMessage: 'Token non valido o scaduto' });
+    const [cartItems] = await pool.execute<CartItemRow[]>(
+      `SELECT p.id, p.nome, p.descrizione, p.prezzo, p.img, c.quantity
+       FROM Carrello c
+       JOIN Prodotto p ON c.product_id = p.id
+       WHERE c.user_id = ?`,
+      [userId]
+    );
+
+    return cartItems;
+  } catch {
+    throw createError({
+      statusCode: 500,
+      statusMessage: 'Errore nel recupero del carrello'
+    });
   }
-
-  const userId = decoded.id;
-  const [cartItems] = await pool.execute(
-    `SELECT p.id, p.nome, p.descrizione, p.prezzo, p.img, c.quantity 
-     FROM Carrello c JOIN Prodotto p ON c.product_id = p.id 
-     WHERE c.user_id = ? `,
-    [userId]
-  );
-
-  return cartItems;
 });

@@ -1,7 +1,9 @@
 <template>
   <div class="page-container">
     <Header />
-    <slot />
+    <div class="bg-pattern">
+      <slot />
+    </div>
     <Footer />
   </div>
 </template>

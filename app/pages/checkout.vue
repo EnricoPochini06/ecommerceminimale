@@ -1,7 +1,7 @@
 <template>
     <div class="checkout-wrapper">
         <h4 class="section-title">Checkout</h4>
-        <div class="flex flex-row">
+        <div class="flex flex-row sm:flex-col md:flex-row lg:flex-row">
             <div class="checkout-wrapper">
                 <div class="checkout-form">
                     <p>Indirizzo di consegna.</p>
@@ -46,11 +46,11 @@
                     </div>
 
                     <div class="flex flex-row gap-2 py-2">
-                        <div>
+                        <div class="checkout-label">
                             <label for="expiryDate">Data di Scadenza:</label>
                             <input class="checkout-input w-full" type="text" id="expiryDate" placeholder="MM/AA" />
                         </div>
-                        <div class="flex flex-col">
+                        <div class="flex flex-col checkout-label">
                             <label for="cvv">CVV:</label>
                             <input class="checkout-input w-1/2" type="text" id="cvv" placeholder="123" />
                         </div>
@@ -64,50 +64,40 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue';
 import { useRouter } from 'vue-router';
 
 const router = useRouter();
-const loading = ref(false);
-const errorMessage = ref<string | null>(null);
 
 const confirmOrder = async () => {
-  loading.value = true;
-  errorMessage.value = null;
+    const token = localStorage.getItem('token')
+
+  if (!token) {
+    return router.push('/login')
+  }
 
   try {
-    const token = localStorage.getItem('token');
-    if (!token) {
-      throw new Error('Token mancante. Devi essere loggato per completare l\'ordine.');
-    }
 
-    // Chiamata API per confermare l'ordine (svuotare il carrello)
     const response = await fetch('/api/checkout', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'Authorization': `Bearer ${token}`,
+        'Authorization': `Bearer ${token}`  // Passa il token nell'header
       },
-    });
+      body: JSON.stringify({  })
+    })
 
-    if (!response.ok) {
-      const errorData = await response.json();
-      throw new Error(errorData.message || 'Errore durante il checkout');
+    const refreshedToken = response.headers.get('x-refreshed-token')
+    if (refreshedToken) {
+      localStorage.setItem('token', refreshedToken)
     }
 
+    if (response.ok) {
+      console.log('Comprato')
+    } else {
+      console.error('Errore nell\'aggiungere al carrello')
+    }
   } catch (error) {
-    errorMessage.value = (error as Error).message || 'Errore sconosciuto durante il checkout';
-  } finally {
-    loading.value = false;
+    console.error('Errore nella richiesta:', error)
   }
-};
+}
 </script>
-
-<template>
-  <div>
-    <button :disabled="loading" @click="confirmOrder" class="default-btn">
-      Conferma Ordine
-    </button>
-    <p v-if="errorMessage" class="text-red-500 mt-2">{{ errorMessage }}</p>
-  </div>
-</template>

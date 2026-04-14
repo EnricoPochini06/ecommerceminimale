@@ -1,5 +1,5 @@
 <template>
-  <div class="login-container">
+  <div class="login-container ">
     <h1 class="login-title">Accedi</h1>
     <form class="login-form" @submit.prevent="handleLogin">
       <input

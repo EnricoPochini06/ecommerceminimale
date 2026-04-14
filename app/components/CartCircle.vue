@@ -1,0 +1,25 @@
+<template>
+  <div class="search-shell">
+    <button
+      type="button"
+      class="search-toggle-btn"
+      aria-label="Apri il carrello"
+      @click="goToCart"
+    >
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" class="w-6 h-6 mx-auto">
+      <path d="M0 1.5A.5.5 0 0 1 .5 1H2a.5.5 0 0 1 .485.379L2.89 3H14.5a.5.5 0 0 1 .491.592l-1.5 8A.5.5 0 0 1 13 12H4a.5.5 0 0 1-.491-.408L2.01 3.607 1.61 2H.5a.5.5 0 0 1-.5-.5M3.102 4l1.313 7h8.17l1.313-7zM5 12a2 2 0 1 0 0 4 2 2 0 0 0 0-4m7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4m-7 1a1 1 0 1 1 0 2 1 1 0 0 1 0-2m7 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2" stroke-width="1"/>
+    </svg>
+    </button>
+
+  </div>
+</template>
+
+<script setup lang="ts">
+import { useRouter } from 'vue-router';
+
+const router = useRouter();
+
+const goToCart = () => {
+  router.push('/cart');
+};
+</script>

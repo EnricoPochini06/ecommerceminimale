@@ -1,45 +1,18 @@
-import { createError } from 'h3';
-import jwt from 'jsonwebtoken';
+import { createError, defineEventHandler, readBody } from 'h3';
+import type { ResultSetHeader } from 'mysql2';
 import pool from '~/server/utils/db';
-import { verifyToken } from './utils/auth';  // Importa la funzione per verificare/rinnovare il token
+import { requireAuth } from './utils/auth';
+
+interface AddToCartBody {
+  productId?: number;
+}
 
 export default defineEventHandler(async (event) => {
-  const authHeader = event.req.headers['authorization'];
+  const { id: userId } = requireAuth(event);
+  const body = await readBody<AddToCartBody>(event);
+  const productId = Number(body?.productId);
 
-  if (!authHeader) {
-    throw createError({
-      statusCode: 401,
-      statusMessage: 'Token non fornito'
-    });
-  }
-
-  const token = authHeader.split(' ')[1];  // Estrai il token dall'header
-
-  if (!token) {
-    throw createError({
-      statusCode: 401,
-      statusMessage: 'Token non valido'
-    });
-  }
-
-  // Verifica e rinnovo del token (se scaduto)
-  let decoded;
-  try {
-    decoded = await verifyToken(token);  // Verifica il token e rinnovalo se necessario
-  } catch (err) {
-    throw createError({
-      statusCode: 401,
-      statusMessage: 'Token non valido o scaduto'
-    });
-  }
-
-  const userId = decoded.id; // ID utente dal token decodificato
-
-  // Recupera l'ID del prodotto dal corpo della richiesta
-  const body = await readBody(event);
-  const { productId } = body;
-
-  if (!productId) {
+  if (!Number.isInteger(productId) || productId <= 0) {
     throw createError({
       statusCode: 400,
       statusMessage: 'ID prodotto mancante'
@@ -47,8 +20,7 @@ export default defineEventHandler(async (event) => {
   }
 
   try {
-    // Aggiungi il prodotto al carrello (inserimento o aggiornamento della quantità)
-    const [result] = await pool.execute(
+    const [result] = await pool.execute<ResultSetHeader>(
       `INSERT INTO Carrello (user_id, product_id, quantity)
        VALUES (?, ?, 1)
        ON DUPLICATE KEY UPDATE quantity = quantity + 1`,
@@ -59,7 +31,7 @@ export default defineEventHandler(async (event) => {
       message: 'Prodotto aggiunto al carrello con successo',
       cartItem: result
     };
-  } catch (error) {
+  } catch {
     throw createError({
       statusCode: 500,
       statusMessage: 'Errore nell\'aggiungere il prodotto al carrello'

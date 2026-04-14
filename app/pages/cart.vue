@@ -1,16 +1,30 @@
 <template>
-  <div class="flex flex-col px-10 gap-6 items-center">
-    <div class="section-wrapper">
-      <h4 class="section-title">Carrello: </h4>
-      <div  class="product-card-section mx-10 ">
-        <ProductCard 
-          v-for="product in cartItems" 
-          :key="product.id" 
-          :qty="product.qty"
-          :p="product" />
-      </div>
+  <div class="cart-page">
+    <div v-if="cartItems.length === 0" class="continue-shopping">
+      <span>Aggiungi i prodotti al carrello prima di effettuare il checkout</span>
+      <NuxtLink to="/search"><button class="default-btn">Vai ai Prodotti</button></NuxtLink>
     </div>
-    <NuxtLink to="/checkout"><Button @click="checkout" class="default-btn my-10">Procedi al pagamento</Button></NuxtLink>
+
+    <div v-else class="cart-layout">
+      <div class="cart-products">
+        <h4 class="section-title">Carrello</h4>
+        <div class="product-card-section">
+          <ProductCard 
+            v-for="product in cartItems" 
+            :key="product.id" 
+            :qty="product.qty"
+            :p="product" />
+        </div>
+      </div>
+
+      <aside class="cart-sidebar">
+        <h5 class="cart-sidebar-title">Riepilogo</h5>
+        <p class="cart-sidebar-text">Controlla i prodotti selezionati e procedi al pagamento quando sei pronto.</p>
+        <NuxtLink to="/checkout">
+          <Button @click="checkout" class="default-btn">Procedi al pagamento</Button>
+        </NuxtLink>
+      </aside>
+    </div>
   </div>
 </template>
 
@@ -40,6 +54,11 @@ onMounted(async () => {
     const response = await fetch('/api/cart', {
       headers: { 'Authorization': `Bearer ${token}` }
     });
+
+    const refreshedToken = response.headers.get('x-refreshed-token');
+    if (refreshedToken) {
+      localStorage.setItem('token', refreshedToken);
+    }
 
     if (response.ok) {
       cartItems.value = await response.json();

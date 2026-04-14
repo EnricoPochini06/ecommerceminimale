@@ -3,6 +3,5 @@
         <div class="footer-inner">
             <p>Footer</p>
         </div>
-        <ThemeSelector />
     </footer>
 </template>

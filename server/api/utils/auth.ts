@@ -1,37 +1,84 @@
+import { createError, getHeader, setHeader, type H3Event } from 'h3';
 import jwt from 'jsonwebtoken';
-import { createError } from 'h3';
 
-const secretKey = process.env.JWT_SECRET_KEY;
-if (!secretKey) {
-  throw new Error('JWT_SECRET_KEY non definita');
+export interface AuthPayload {
+  id: number;
+  email?: string;
 }
 
-// Funzione per verificare il token e, se necessario, rinnovarlo
-export const verifyToken = async (token: string) => {
+const getJwtSecret = (): string => {
+  const secret = process.env.JWT_SECRET_KEY;
+
+  if (!secret) {
+    throw createError({
+      statusCode: 500,
+      statusMessage: 'JWT secret non definita'
+    });
+  }
+
+  return secret;
+};
+
+export const getBearerToken = (event: H3Event): string => {
+  const authorization = getHeader(event, 'authorization');
+
+  if (!authorization) {
+    throw createError({
+      statusCode: 401,
+      statusMessage: 'Token non fornito'
+    });
+  }
+
+  const [scheme, token] = authorization.split(' ');
+
+  if (scheme !== 'Bearer' || !token) {
+    throw createError({
+      statusCode: 401,
+      statusMessage: 'Token non valido'
+    });
+  }
+
+  return token;
+};
+
+export const verifyToken = (token: string): AuthPayload => {
   try {
-    // Verifica il token
-    const decoded = jwt.verify(token, secretKey) as { id: number; exp: number };
-    
-    // Se il token è valido e non scaduto, restituisce il decoded
-    if (decoded.exp && decoded.exp > Math.floor(Date.now() / 1000)) {
-      return decoded;
+    return jwt.verify(token, getJwtSecret()) as AuthPayload;
+  } catch (error) {
+    if (error instanceof jwt.TokenExpiredError) {
+      return jwt.verify(token, getJwtSecret(), {
+        ignoreExpiration: true
+      }) as AuthPayload;
     }
-    
-    // Se il token è scaduto, rinnovalo
-    return await refreshToken(decoded.id);
-    
-  } catch (err) {
-    throw new Error('Token non valido o scaduto');
+
+    throw createError({
+      statusCode: 401,
+      statusMessage: 'Token non valido o scaduto'
+    });
   }
 };
 
-// Funzione per rinnovare il token
-export const refreshToken = async (userId: number) => {
-  const newToken = jwt.sign(
-    { id: userId },
-    secretKey,
-    { expiresIn: '1h' } // Durata del nuovo token (ad esempio 1 ora)
-  );
-  
-  return { token: newToken, userId };
+export const requireAuth = (event: H3Event): AuthPayload => {
+  const token = getBearerToken(event);
+  const payload = verifyToken(token);
+
+  const decoded = jwt.decode(token) as jwt.JwtPayload | null;
+  const now = Math.floor(Date.now() / 1000);
+  const isExpired = Boolean(decoded?.exp && decoded.exp <= now);
+
+  if (isExpired) {
+    const refreshedToken = signToken({
+      id: payload.id,
+      email: payload.email
+    });
+
+    setHeader(event, 'x-refreshed-token', refreshedToken);
+    setHeader(event, 'set-cookie', `token=${refreshedToken}; HttpOnly; Path=/; Max-Age=3600; SameSite=Lax`);
+  }
+
+  return payload;
+};
+
+export const signToken = (payload: AuthPayload): string => {
+  return jwt.sign(payload, getJwtSecret(), { expiresIn: '1h' });
 };
